@@ -38,6 +38,7 @@ This project has **zero external dependencies** and requires no build step:
 - **Simulation Modeling, UI Design & Coding:** Google Antigravity (`Gemini 4 Neon`)
 - **Source Engineering Problem:** *The Yards Entertainment Facility* Fall Term Senior Design Report by BEMO Engineering, LLC
 - **Third-Party Libraries:** None (pure HTML5 Canvas, CSS3, and vanilla ES6 JavaScript)
-- **GitHub Repository:** Pending
+- **Live Site:** https://aengineerdu.github.io/2026-12-SD-Group-5/
+- **GitHub Repository:** https://github.com/aengineerdu/2026-12-SD-Group-5
 - **Documentation & Validation:** See [methodology.html](methodology.html) for calculation formulas, source publications (TRB HCM, ITE, ADA 2010, IFC, IES RP-20, FHWA SSAM, Chester Code), validation protocols, and potential future extensions.
 - **License:** MIT License (`© 2026 Drexel University SD CAEE-5`) — see [LICENSE](LICENSE) and [credits.html](credits.html) for full attribution and model limitations.
