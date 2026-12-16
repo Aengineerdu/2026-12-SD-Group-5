@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Credits, AI Provenance &amp; Model Notes — The Yards Parking Simulator</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --navy: #07294d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #ffc600;
+    }
+    header h1 { font-size: 18px; font-weight: 700; }
+    header p { font-size: 12.5px; color: #cbd5e1; }
+    nav { display: flex; gap: 10px; }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    nav a:hover { background: rgba(255,255,255,0.12); color: #ffffff; }
+    nav a.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 24px 48px;
+    }
+    section {
+      margin-bottom: 30px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      font-size: 20px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    h3 {
+      font-size: 15.5px;
+      color: #1e293b;
+      margin: 14px 0 6px;
+    }
+    p { margin-bottom: 10px; color: #1e293b; }
+    ul { margin: 8px 0 12px 22px; color: #1e293b; }
+    li { margin-bottom: 6px; }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+    .role-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .role-card.human { border-top-color: var(--navy); }
+    .role-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .role-card.human .role-tag {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .disclaimer {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-left: 4px solid #d97706;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface);
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Credits, AI Provenance &amp; Engineering Model Notes</h1>
+      <p>The Yards at Subaru Park — Parking, Pedestrian Safety &amp; Phasing Simulator (Lots E &amp; G, Chester, PA)</p>
+    </div>
+    <nav>
+      <a href="index.html">← Back to Simulator</a>
+      <a href="methodology.html">Methodology &amp; Validation</a>
+      <a href="credits.html" class="active">Credits &amp; Provenance</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Project Roles &amp; Human–AI Division of Labor</h2>
+      <p>
+        This educational web simulation was developed to help Civil and Architectural Engineering senior design students
+        evaluate parking layout, pedestrian safety, and construction phasing trade-offs for the proposed redevelopment of
+        Lots E and G outside Subaru Park in Chester, Pennsylvania.
+      </p>
+      <div class="role-grid">
+        <div class="role-card human">
+          <span class="role-tag">Human Direction &amp; Stewardship</span>
+          <h3>Drexel University SD CAEE-5</h3>
+          <p><strong>Role:</strong> Faculty Consultant</p>
+          <p>
+            Defined the pedagogical objectives, selected the senior design problem and layout alternatives to evaluate,
+            specified required performance criteria (capacity, safety, fill time, exit time, and phasing), and reviewed
+            the resulting educational tool.
+          </p>
+        </div>
+        <div class="role-card">
+          <span class="role-tag">AI Platform &amp; Implementation</span>
+          <h3>Google Antigravity (Gemini 4 Neon)</h3>
+          <p><strong>Role:</strong> Simulation Modeling, UI Design &amp; Coding</p>
+          <p>
+            Translated the BEMO Engineering, LLC fall term design report into an interactive HTML5 Canvas micro-simulation,
+            implemented the layout geometry generators, throughput/safety scoring formulas, comparative benchmark matrix,
+            and documentation pages.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Open-Source License &amp; Legal Copyright</h2>
+      <p>
+        <strong>Copyright © 2026 Drexel University SD CAEE-5.</strong> Released under the
+        <strong>MIT License</strong> (see the repository <code>LICENSE</code> file).
+      </p>
+      <p>
+        <strong>GitHub Repository:</strong> Pending publication (folder: <code>2026-12 SD Group-5</code>).
+      </p>
+      <p>
+        In accordance with open-source legal practice, only the human/institutional author appears as the copyright holder
+        in <code>LICENSE</code>. AI platforms and models are software tools rather than legal persons and cannot hold
+        copyright; AI provenance is documented transparently on this page and in <code>README.md</code>.
+      </p>
+    </section>
+
+    <section>
+      <h2>3. Third-Party Open-Source Libraries</h2>
+      <p>
+        This simulator is built with <strong>zero external third-party libraries or CDN dependencies</strong>. It uses
+        standard HTML5 Canvas, CSS3, and vanilla ES6 JavaScript so it can run offline or directly on GitHub Pages without
+        build steps or external network calls.
+      </p>
+    </section>
+
+    <section>
+      <h2>4. Engineering Model Assumptions, Standards &amp; Limitations</h2>
+      <div class="disclaimer">
+        <strong>Educational Proof-of-Concept Disclaimer:</strong> This simulator is an instructional trade-off exploration
+        tool calibrated to preliminary Fall Term report figures and standard planning heuristics. It is <em>not</em> a
+        substitute for a formal Traffic Impact Study (TIS), Synchro/VISSIM micro-simulation, stamped civil site plan, or
+        City of Chester permitting submittal. For full equations, source publications, validation protocols, and potential
+        future extensions, see <a href="methodology.html">Methodology, Validation &amp; Extensions</a>.
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Model Component</th>
+            <th>Basis &amp; Reference Assumptions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Site &amp; Program Geometry</strong></td>
+            <td>
+              ~620 ft × 540 ft (~334,800 sq ft / 7.7 acres) representing Lots E &amp; G bounded by W. 2nd St, Reaney St,
+              Seaport Dr, and W. Front St / Jeffrey St. Includes 46,000 sq ft Entertainment Facility (Lot E), 20,000 sq ft
+              outdoor seating plaza, ~270,000 sq ft parking area, and ~2 acres of PennDOT/third-party leased parcels
+              ($72,000/yr).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Parking &amp; Aisle Geometry</strong></td>
+            <td>
+              Layout A: 9'×18' stalls, 24' two-way aisles. Layout B: 60° angled stalls (10.6' pitch), 18' one-way alternating
+              aisles, 14' curbed central pedestrian spine. Layout C: 90° stadium-aligned bays, landscaped fingers, rideshare/ADA
+              loop, and 20' dedicated fire lane (IFC standard).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>ADA Accessibility</strong></td>
+            <td>
+              Evaluated against 2010 ADA Standards for Accessible Design (minimum 2% accessible stalls for 501–1,000 total
+              spaces, placed on the shortest accessible route to The Yards and Subaru Park).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Fill &amp; Exit Throughput</strong></td>
+            <td>
+              Grounded in ITE / Highway Capacity Manual (HCM) surface-lot gate discharge heuristics (~450–550 veh/hr/lane
+              base), adjusted for one-way vs. two-way aisle friction, diminishing returns on multi-gate arterial merges,
+              Traffic Control Officers (TCOs), wet-pavement weather penalties, and demand staggering from fans lingering
+              at The Yards.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Safety &amp; Conflict Metric</strong></td>
+            <td>
+              Logs live proximity exposures between moving vehicles and pedestrians outside curbed walkways, combined with
+              unprotected aisle-crossing counts, internal speed (with/without speed humps), ADA compliance, and emergency
+              fire-lane clearance.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Preliminary Cost Model</strong></td>
+            <td>
+              Calibrated to BEMO Engineering, LLC Report Table 4 ($5.0M–$6.5M paving &amp; striping; $400k–$500k ADA &amp;
+              sidewalks; scaled incremental allowances for speed humps, additional exit gates, and perimeter bioswales).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>5. Source Material &amp; Acknowledgments</h2>
+      <ul>
+        <li>
+          <strong>Primary Engineering Basis:</strong> <em>The Yards Entertainment Facility — Fall Term Senior Design Report</em>,
+          prepared by <strong>BEMO Engineering, LLC</strong> (Drexel University Civil &amp; Architectural Engineering Senior Design
+          Group 5) for Keystone Sports &amp; Entertainment LLC.
+        </li>
+        <li>
+          <strong>Regulatory Context:</strong> City of Chester Code Chapters 477 (Stormwater Management), 490 (Subdivision &amp;
+          Land Development), and 550 (Zoning); 2010 ADA Standards; International Fire Code (IFC); IES RP-20 parking illuminance
+          guidelines.
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Concept &amp; Faculty Direction: <strong>Drexel University SD CAEE-5 (Faculty Consultant)</strong>
+    · Simulation Modeling, UI &amp; Code: Google Antigravity (Gemini 4 Neon)
+    · License: MIT License (GitHub repo pending)
+    · <a href="index.html">Simulator</a> · <a href="methodology.html">Methodology &amp; Validation</a>
+  </footer>
+</body>
+</html>

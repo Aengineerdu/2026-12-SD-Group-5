@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculations, Validation &amp; Future Extensions — The Yards Parking Simulator</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --navy: #07294d;
+      --green-bg: #f0fdf4;
+      --green-text: #166534;
+      --amber-bg: #fffbeb;
+      --amber-text: #92400e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid #ffc600;
+    }
+    header h1 { font-size: 18px; font-weight: 700; }
+    header p { font-size: 12.5px; color: #cbd5e1; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    nav a:hover { background: rgba(255,255,255,0.12); color: #ffffff; }
+    nav a.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    .toc-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+      font-size: 13px;
+    }
+    .toc-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .toc-bar a:hover { text-decoration: underline; }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px 52px;
+    }
+    section {
+      margin-bottom: 36px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+    section:last-of-type { border-bottom: none; }
+    h2 {
+      font-size: 21px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    h3 {
+      font-size: 16px;
+      color: #1e293b;
+      margin: 18px 0 8px;
+    }
+    p { margin-bottom: 10px; color: #1e293b; }
+    ul, ol { margin: 8px 0 14px 24px; color: #1e293b; }
+    li { margin-bottom: 7px; }
+
+    .formula-box {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 12px 16px;
+      margin: 10px 0 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      color: #0f172a;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: 13.5px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface);
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+    .badge-high { background: var(--green-bg); color: var(--green-text); border: 1px solid #bbf7d0; }
+    .badge-med { background: var(--amber-bg); color: var(--amber-text); border: 1px solid #fde68a; }
+
+    .callout {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin: 14px 0;
+      font-size: 14px;
+    }
+
+    .ref-list {
+      list-style: decimal;
+      margin-left: 22px;
+      font-size: 14px;
+    }
+    .ref-list li {
+      margin-bottom: 9px;
+      padding-left: 4px;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Calculation Methodology, Validation &amp; Future Extensions</h1>
+      <p>The Yards at Subaru Park — Parking, Pedestrian Safety &amp; Phasing Simulator (Lots E &amp; G, Chester, PA)</p>
+    </div>
+    <nav>
+      <a href="index.html">← Back to Simulator</a>
+      <a href="methodology.html" class="active">Methodology &amp; Validation</a>
+      <a href="credits.html">Credits &amp; Provenance</a>
+    </nav>
+  </header>
+
+  <div class="toc-bar">
+    <a href="#calculations">1. Simulation Calculations</a>
+    <a href="#references">2. Source Publications</a>
+    <a href="#validation">3. How to Validate the Model</a>
+    <a href="#extensions">4. Potential Future Extensions</a>
+  </div>
+
+  <main>
+    <!-- SECTION 1: CALCULATIONS -->
+    <section id="calculations">
+      <h2>1. How the Simulation Calculations Are Achieved</h2>
+      <p>
+        The simulator combines a <strong>parametric 2D site-geometry generator</strong> with a
+        <strong>hybrid analytical + agent-based micro-simulation engine</strong> (implemented in
+        <code>sim.js</code>). Every time a student changes a layout or design tweak, the site geometry is
+        regenerated at real-world scale (<code>1.08 px/ft</code>) on a <code>620 ft × 540 ft</code>
+        (<code>334,800 sq ft ≈ 7.69 acres</code>) parcel representing Lots E and G, and all performance
+        metrics are recomputed directly from the resulting geometry and traffic physics.
+      </p>
+
+      <h3>1.1 Usable Parking Capacity, ADA Compliance &amp; Construction Phasing</h3>
+      <ul>
+        <li>
+          <strong>Stall Packing Geometry:</strong> Each layout places actual stall rectangles inside the net
+          usable boundary (total site minus perimeter bioswale width <code>bioFt</code>, sidewalks,
+          the 46,000 sq ft <em>The Yards</em> building footprint, and the 20,000 sq ft outdoor seating plaza):
+          <ul>
+            <li><em>Layout A (90° Grid):</em> 9' × 18' stalls with 24' two-way drive aisles (ITE / Chester Ch. 550 standard).</li>
+            <li><em>Layout B (60° One-Way + Spine):</em> 60° angled stalls (10.6' curb pitch, 19.5' depth), 18' one-way alternating aisles, and a dedicated 14' curbed central pedestrian promenade.</li>
+            <li><em>Layout C (Stadium-Aligned + Green):</em> 90° vertical bays aligned toward Seaport Drive, landscaped pedestrian fingers, a rideshare/ADA drop-off loop, a 20' dedicated fire lane, and wider perimeter bioswales.</li>
+            <li><em>Existing Gravel Baseline:</em> Unmarked 11.5' × 20' informal parking clusters with 34' irregular aisles and ~14% random void loss reflecting unstructured gravel parking.</li>
+          </ul>
+        </li>
+        <li>
+          <strong>2010 ADA Standards Check:</strong> For lots with 501–1,000 spaces, the U.S. DOJ 2010 ADA
+          Standards (§208.2) require at least <strong>2% accessible stalls</strong> located on the shortest
+          accessible route to entrances. The simulator sorts all open stalls by Euclidean distance to
+          <em>The Yards</em> entrance and designates the closest 2.5% (minimum 12 stalls) as ADA spaces
+          (0 on the Existing Gravel baseline).
+        </li>
+        <li>
+          <strong>Phasing Resilience:</strong> Selecting Phase 1 (Lot G paving), Phase 2 (Lot E site work),
+          or Phase 3 (Building construction) masks stalls overlapping the active work-zone polygon. The
+          <em>Min. Capacity Across Phases 1–3</em> metric evaluates all three phases and reports the worst-case
+          game-day stall count retained.
+        </li>
+      </ul>
+
+      <h3>1.2 Pre-Match Fill Time, Post-Match Exit Time &amp; Queue Spillback</h3>
+      <p>
+        Gate discharge rates are grounded in Highway Capacity Manual (HCM) and ITE surface-lot discharge
+        heuristics, starting from a base single-lane exit throughput of <code>7.6 veh/min/lane</code>
+        (<code>~456 veh/hr/lane</code>) and applying multiplicative engineering adjustment factors:
+      </p>
+      <div class="formula-box">laneExitVpm = 7.6 × f_layout × f_TCO × f_humps × f_weather
+totalExitVpm = laneExitVpm × effectiveLanes
+
+where:
+  f_layout       = 1.18 (Layout B, 60° 1-way) | 1.07 (Layout C) | 0.88 (Layout A, 2-way) | 0.62 (Gravel)
+  f_TCO          = 1.24 if Traffic Control Officers active (else 1.00)
+  f_humps        = 0.96 if Speed Humps active (else 1.00)
+  f_weather      = 1.00 (Clear) | 0.94 (Night LED) | 0.80 (Rain / Wet Pavement)
+  effectiveLanes = 1.85 (2 gates) | 2.55 (3 gates) | 3.10 (4 contraflow lanes; models arterial merge saturation)</div>
+
+      <p>
+        <strong>Demand Staggering (Fans Lingering at The Yards):</strong> Let <code>N</code> be target
+        parked vehicles (<code>TotalOpen × Occupancy%</code>) and <code>p_linger</code> be the fraction of
+        fans staying at <em>The Yards</em> after the match. Immediate departing vehicles
+        <code>N_1 = N(1 − p_linger)</code> experience a post-match pedestrian-surge friction factor
+        (<code>f_surge = 1.04</code> for Layout B up to <code>1.38</code> for Gravel), while delayed vehicles
+        <code>N_2 = N · p_linger</code> depart smoothly 20–35 minutes later:
+      </p>
+      <div class="formula-box">wave1Min   = (N_1 / totalExitVpm) × f_surge + 3.5 min   (walk time from Subaru Park gate)
+exit90Min  = min(0.92 × wave1Min, (0.90 × N / totalExitVpm) × [1 + (f_surge − 1)(1 − p_linger)] + 3.5)
+exit100Min = max(wave1Min, 24 + N_2 / (1.15 × totalExitVpm))   if N_2 > 0, else wave1Min + 2.5
+
+entryVpm   = (totalExitVpm × 1.08) / f_search   (f_search = 0.90 B | 0.96 C | 1.05 A | 1.38 Gravel)
+fillMin    = (N / entryVpm) + 4.0 min
+spillback  = max(0, round(((N / 32) − 0.78 × entryVpm) × 6.5))   [vehicles queued onto adjacent streets]</div>
+
+      <h3>1.3 Safety Evaluation &amp; Vehicle–Pedestrian Conflict Detection</h3>
+      <p>
+        Safety is evaluated in two complementary ways:
+      </p>
+      <ol>
+        <li>
+          <strong>Live Micro-Simulation Conflict Counter:</strong> During animation, each pedestrian walks at
+          <code>~4.2 ft/s</code> along the layout's walkways (or cuts across aisles in Layout A and Gravel).
+          Whenever a moving vehicle enters a pedestrian's proximity envelope outside a curbed promenade
+          (radius <code>12 ft</code> clear, <code>17 ft</code> in rain; reduced <code>22%</code> by speed humps),
+          a conflict event is logged and displayed as a red marker.
+        </li>
+        <li>
+          <strong>Composite Safety Index (0–100):</strong> Combines the expected conflict exposure rate
+          (conflicts per 100 fan trips, driven by average unprotected aisle crossings, walkway separation,
+          speed humps, TCOs, weather, and lingering crowd split) with discrete compliance penalties:
+        </li>
+      </ol>
+      <div class="formula-box">SafetyScore = clamp(12, 99, 100 − 4.2 × conflictRate − P_ADA − P_fire − P_speed)
+
+where:
+  P_ADA   = 14 if non-compliant with 2010 ADA Standards (else 0)
+  P_fire  = 18 if FAIL (Gravel) | 6 if MARGINAL (Layout A shared aisles) | 0 if PASS (Layouts B &amp; C)
+  P_speed = 6 if internal pedestrian-zone speed &gt; 12 mph (else 0)</div>
+
+      <h3>1.4 Walk Distance, Green/Stormwater Area, Cost &amp; Weighted Score</h3>
+      <ul>
+        <li>
+          <strong>Average Walk Distance:</strong> Mean scaled Manhattan distance from every usable stall to
+          the Subaru Park main gate on Seaport Drive.
+        </li>
+        <li>
+          <strong>Green / Stormwater BMP Area:</strong> Computed from the perimeter bioswale band
+          (<code>2 × (620 + 540) × bioFt</code>) plus internal landscaped islands/fingers (<code>14,500 sq ft</code>
+          in Layout C, <code>6,800 sq ft</code> in Layout B, <code>2,500 sq ft</code> in Layout A), compared
+          against the report's existing <code>8.8%</code> grass cover (Fig. 8).
+        </li>
+        <li>
+          <strong>Preliminary Cost Model:</strong> Calibrated directly to BEMO Report Table 4
+          (<code>$5.0M–$6.5M</code> paving &amp; striping; <code>$400k–$500k</code> ADA &amp; sidewalks), adding
+          incremental allowances for speed humps (<code>$0.08M</code>), extra exit gates (<code>$0.14M/gate</code>),
+          and perimeter bioswale construction (up to <code>$0.65M</code> + <code>$0.28M</code> for Layout C's green fingers).
+        </li>
+        <li>
+          <strong>Stakeholder-Weighted Overall Score:</strong> Normalizes Safety, Capacity (scaled to 740 stalls),
+          Fill/Exit Flow, and Green/Cost subscores onto <code>0–100</code> and computes the weighted average using
+          the four user-adjustable stakeholder sliders.
+        </li>
+      </ul>
+    </section>
+
+    <!-- SECTION 2: REFERENCES -->
+    <section id="references">
+      <h2>2. Source Publications &amp; Engineering Standards</h2>
+      <ol class="ref-list">
+        <li>
+          <strong>BEMO Engineering, LLC (2026).</strong> <em>The Yards Entertainment Facility: Fall Term Senior Design Report</em>
+          (Lots E &amp; G Redevelopment at Subaru Park, Chester, PA). Prepared for Keystone Sports &amp; Entertainment LLC,
+          Drexel University Civil &amp; Architectural Engineering Senior Design Group 5. <em>(Source for site boundaries,
+          existing land cover Fig. 8, FEMA Zone AE/X map Fig. 4, 46,000 sq ft building + 20,000 sq ft plaza + 270,000 sq ft
+          parking program, $72k/yr PennDOT lease, and Table 4–5 construction cost &amp; phasing estimates.)</em>
+        </li>
+        <li>
+          <strong>Transportation Research Board (TRB).</strong> <em>Highway Capacity Manual (HCM), 6th &amp; 7th Editions</em>.
+          National Academies of Sciences, Engineering, and Medicine, Washington, DC. <em>(Basis for single-lane driveway/gate
+          saturation discharge rates, pedestrian-vehicle crossing delay, and arterial merge capacity.)</em>
+        </li>
+        <li>
+          <strong>Institute of Transportation Engineers (ITE).</strong> <em>Parking Generation Manual</em> (5th/6th Ed.) and
+          <em>Transportation Planning Handbook</em> (4th Ed.). Washington, DC. <em>(Basis for 90° vs. 60° angled parking stall/aisle
+          geometry, stadium event arrival/departure peaking profiles, and surface-lot search friction.)</em>
+        </li>
+        <li>
+          <strong>U.S. Department of Justice (2010).</strong> <em>2010 ADA Standards for Accessible Design</em>, Section 208.2
+          (Minimum Number of Accessible Parking Spaces) &amp; Section 502 (Parking Spaces). <em>(Basis for ≥2% accessible
+          stall requirement for 501–1,000 stall lots and shortest-accessible-route placement.)</em>
+        </li>
+        <li>
+          <strong>International Code Council (ICC).</strong> <em>International Fire Code (IFC)</em>, Section 503 &amp; Appendix D
+          (Fire Apparatus Access Roads). <em>(Basis for 20-ft unobstructed fire-lane width and emergency access evaluation.)</em>
+        </li>
+        <li>
+          <strong>Illuminating Engineering Society (IES).</strong> <em>IES RP-20-14 / RP-8: Lighting for Parking Facilities</em>.
+          <em>(Basis for 1.0 fc average horizontal and 0.6 fc average vertical illuminance targets cited in BEMO Section 4.1
+          and night-visibility penalty on the unlit gravel baseline.)</em>
+        </li>
+        <li>
+          <strong>Federal Highway Administration (FHWA).</strong> <em>Surrogate Safety Assessment Model (SSAM)</em> &amp;
+          <em>Traffic Calming ePrimer</em>. U.S. Department of Transportation. <em>(Basis for using vehicle–pedestrian
+          proximity conflicts as surrogate safety indicators and modeling speed-hump speed reduction in parking aisles.)</em>
+        </li>
+        <li>
+          <strong>City of Chester, Pennsylvania Municipal Code.</strong> Chapter 477 (<em>Stormwater Management</em>),
+          Chapter 490 (<em>Subdivision and Land Development</em>), and Chapter 550 (<em>Zoning</em>). Available via eCode360.
+        </li>
+      </ol>
+    </section>
+
+    <!-- SECTION 3: VALIDATION -->
+    <section id="validation">
+      <h2>3. How These Simulations Can Be Validated</h2>
+      <p>
+        Because this web app is a planning-level educational model, students and instructors should treat its
+        outputs as <strong>hypotheses to be tested and calibrated</strong> rather than final engineering stamps.
+        Four structured validation steps are recommended for Winter and Spring term design work:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Validation Method</th>
+            <th>What It Tests</th>
+            <th>Practical Procedure for Students</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Empirical Field Calibration (Subaru Park Match Day)</strong></td>
+            <td>Baseline gravel capacity, actual gate discharge rate (veh/min), exit times, and pedestrian conflict hotspots.</td>
+            <td>
+              Conduct a field study at Lots E &amp; G during a Philadelphia Union match (or review aerial/drone video).
+              Count vehicles exiting per 5-minute interval at W. Front St and W. 2nd St, measure time to clear 90% of the lot,
+              log observed vehicle–pedestrian near-misses, and compare against the simulator's <em>Existing Gravel Baseline</em>.
+              Adjust <code>laneExitVpm</code> and <code>f_surge</code> in <code>sim.js</code> until baseline error is &lt;10%.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>2. Cross-Validation with Industry Micro-Simulation</strong></td>
+            <td>Network-level queuing, signalized intersection spillback on Seaport Dr &amp; PA-291, and surrogate safety conflicts.</td>
+            <td>
+              Build Layouts A, B, and C in <strong>PTV VISSIM</strong>, <strong>Synchro / SimTraffic</strong>, or
+              <strong>Aimsun</strong> using actual PennDOT traffic volumes on W. 2nd St (PA-291) and Seaport Dr. Export
+              vehicle trajectories to <strong>FHWA SSAM</strong> to compare time-to-collision (TTC) conflict counts against
+              this simulator's relative safety rankings.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>3. CAD / Civil 3D Geometric &amp; Swept-Path Verification</strong></td>
+            <td>Exact stall counts, ADA curb-ramp slopes, Commodore Barry Bridge pier clearances, and fire-truck turning radii.</td>
+            <td>
+              Overlay Layouts A, B, and C onto the surveyed Delaware County parcel map (PIN 48000077310) in
+              <strong>AutoCAD Civil 3D</strong>. Verify net stall counts after real curb radii, drainage inlets, and
+              existing utility easements, and run <strong>AutoTURN</strong> with a Chester Fire Dept. aerial apparatus
+              (WB-40 / fire pumper template) to confirm turning clearance.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>4. Internal Sensitivity &amp; Boundary Verification</strong></td>
+            <td>Mathematical consistency, monotonicity, and absence of software artifacts.</td>
+            <td>
+              Export CSV benchmarks across extreme settings (40% vs. 100% occupancy; 0% vs. 50% lingering at The Yards;
+              0 ft vs. 24 ft bioswales; Phases 1–3) and confirm that capacity, exit times, green area, and conflicts
+              move smoothly in physically expected directions without numerical discontinuities.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SECTION 4: FUTURE EXTENSIONS -->
+    <section id="extensions">
+      <h2>4. Potential Future Extensions to Increase Utility</h2>
+      <p>
+        The current architecture separates site geometry generation from agent routing and scoring, making it
+        straightforward to expand into a richer design studio tool. Below is an assessment of faculty-suggested
+        additions alongside additional civil/transportation engineering extensions we recommend:
+      </p>
+
+      <h3>4.1 Faculty-Suggested Extensions</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Proposed Addition</th>
+            <th>Feasibility</th>
+            <th>Engineering &amp; Pedagogical Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Variable Lot Area &amp; Parcel Toggling</strong><br /><small>(e.g., varying lot dimensions or toggling the ~2-acre PennDOT leased parcel ON/OFF)</small></td>
+            <td><span class="badge badge-high">High — Direct</span></td>
+            <td>
+              Lets students test whether leasing the 2-acre PennDOT parcel ($72,000/yr × 50 yrs = $3.6M nominal) is
+              worth the marginal parking capacity and exit-flow improvement, or if a smaller footprint suffices.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Configurable Traffic Entry &amp; Exit Points</strong><br /><small>(interactive gate placement &amp; directional assignment along all 4 bounding streets)</small></td>
+            <td><span class="badge badge-high">High — Direct</span></td>
+            <td>
+              Allows students to place driveways at exact PennDOT-permittable locations on W. 2nd St, W. Front St,
+              Seaport Dr, and Reaney St, and test left-turn restrictions or asymmetric ingress/egress splits.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Configurable Pedestrian Entry &amp; Exit Points</strong><br /><small>(multiple stadium gates, waterfront trail, transit/shuttle stops)</small></td>
+            <td><span class="badge badge-high">High — Direct</span></td>
+            <td>
+              Reveals how splitting pedestrian flows between the main Subaru Park crosswalk, a secondary Seaport Dr
+              crossing, and the Delaware River waterfront path changes conflict hotspots inside the lot.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Attendee % of Stadium Capacity</strong><br /><small>(coupling Subaru Park's ~18,500 seats + modal split + vehicle occupancy)</small></td>
+            <td><span class="badge badge-high">High — Direct</span></td>
+            <td>
+              Replaces the abstract "Lot Occupancy %" slider with true event-demand engineering:
+              <code>Demand = (18,500 × Attendance% × DriveShare% × LotEGShare%) / AvgVehicleOccupancy</code>,
+              showing exactly when Lots E &amp; G overflow into remote lots (e.g., Lot C).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Pre-Game Tailgating &amp; Lot Dwell Time</strong><br /><small>(minutes/hours devoted to pre-game activities in the parking lot)</small></td>
+            <td><span class="badge badge-high">High — Direct</span></td>
+            <td>
+              Models how tailgating spreads pre-match arrival curves (reducing entry queue spillback onto PA-291) while
+              simultaneously increasing pre-game pedestrian activity in drive aisles (raising pre-match safety risk).
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>4.2 Additional Recommended Extensions</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Recommended Addition</th>
+            <th>Feasibility</th>
+            <th>Why It Strengthens Senior Design Evaluation</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>External Arterial &amp; Signal Bottleneck Model</strong></td>
+            <td><span class="badge badge-med">Medium</span></td>
+            <td>
+              Adds signalized intersections at Seaport Dr / W. Front St and PA-291 / Reaney St (plus Commodore Barry
+              Bridge ramp queues) so students see when off-site street capacity—not internal lot geometry—caps exit times.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Dedicated Rideshare (TNC) &amp; Shuttle Bay Sizing</strong></td>
+            <td><span class="badge badge-high">High — Direct</span></td>
+            <td>
+              Explicitly models Uber/Lyft pickup queues (typically 10–15% of modern MLS match attendance) and SEPTA
+              shuttle dwell times to prevent rideshare vehicles from blocking general parking exit lanes.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Coupled Stormwater (TR-55) &amp; Lighting (IES) Overlays</strong></td>
+            <td><span class="badge badge-high">High — Direct</span></td>
+            <td>
+              Connects this parking layout directly to Chester Ch. 477 stormwater runoff (NOAA Atlas 14 storms,
+              detention basin footprint trade-offs) and IES 1.0 fc photometric heatmaps (solar canopies vs. solar poles).
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Emergency Vehicle Arrival &amp; Severe-Weather Evacuation Mode</strong></td>
+            <td><span class="badge badge-med">Medium</span></td>
+            <td>
+              Simulates a fire truck/ambulance entering during peak post-match egress or a sudden lightning-delay
+              stadium evacuation to stress-test Layout A vs. Layout C's dedicated 20' emergency corridor.
+            </td>
+          </tr>
+          <tr>
+            <td><strong>Multi-Event Annual Revenue &amp; Lifecycle Cost Rollup</strong></td>
+            <td><span class="badge badge-high">High — Direct</span></td>
+            <td>
+              Combines ~20 MLS home matches, concerts, and non-game dining days at <em>The Yards</em> to compare
+              parking revenue against the $72,000/yr land lease, maintenance costs, and the $30M–$42M CapEx range.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout">
+        <strong>Instructor Tip:</strong> Even without implementing all of the extensions above, students can use
+        this list in their Winter/Spring term reports to frame <em>Model Limitations &amp; Sensitivity Analyses</em>
+        and justify why specific field measurements (e.g., tailgating arrival curves or Seaport Drive signal timing)
+        must be collected before finalizing construction drawings.
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Concept &amp; Faculty Direction: <strong>Drexel University SD CAEE-5 (Faculty Consultant)</strong>
+    · Simulation Modeling, UI &amp; Code: Google Antigravity (Gemini 4 Neon)
+    · License: MIT License (GitHub repo pending)
+    · <a href="index.html">Simulator</a> · <a href="credits.html">Credits &amp; Provenance</a>
+  </footer>
+</body>
+</html>

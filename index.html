@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Yards at Subaru Park — Parking, Safety &amp; Phasing Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header Bar -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-badge">CAEE-5</div>
+        <div>
+          <h1>The Yards at Subaru Park — Parking &amp; Pedestrian Safety Simulator</h1>
+          <p class="subtitle">Lots E &amp; G Redevelopment · Chester, PA · Interactive Layout &amp; Phasing Trade-Off Lab</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="layout-tabs" role="tablist" aria-label="Parking Lot Layouts">
+          <button class="tab-btn active" data-layout="A" role="tab" aria-selected="true">
+            <span class="tab-tag">A</span> 90° Grid (Baseline)
+          </button>
+          <button class="tab-btn" data-layout="B" role="tab" aria-selected="false">
+            <span class="tab-tag">B</span> 60° One-Way + Spine
+          </button>
+          <button class="tab-btn" data-layout="C" role="tab" aria-selected="false">
+            <span class="tab-tag">C</span> Stadium-Aligned + Green
+          </button>
+          <button class="tab-btn tab-gravel" data-layout="BASE" role="tab" aria-selected="false">
+            <span class="tab-tag">0</span> Existing Gravel
+          </button>
+        </div>
+
+        <nav class="top-links">
+          <button id="btnOpenCompare" class="btn btn-accent" title="Run deterministic fill & exit benchmark across all 4 layouts">
+            Compare All Layouts
+          </button>
+          <a href="methodology.html" class="btn btn-ghost">Methodology &amp; Validation</a>
+          <a href="credits.html" class="btn btn-ghost">Credits</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Workspace Grid -->
+    <main class="workspace">
+      <!-- Left Control Panel -->
+      <aside class="sidebar">
+        <!-- Playback & Mode -->
+        <section class="panel-section">
+          <div class="section-header">
+            <h2>1. Simulation Mode</h2>
+            <span id="simClock" class="clock-pill">00:00</span>
+          </div>
+
+          <div class="segmented" id="modeSwitch">
+            <button class="seg-btn active" data-mode="exit">Post-Match Exit</button>
+            <button class="seg-btn" data-mode="fill">Pre-Match Fill</button>
+          </div>
+
+          <div class="playback-row">
+            <button id="btnPlayPause" class="btn btn-primary">Pause</button>
+            <button id="btnReset" class="btn btn-secondary">Reset</button>
+            <div class="speed-group" id="speedGroup">
+              <button class="spd-btn" data-speed="1">1×</button>
+              <button class="spd-btn active" data-speed="3">3×</button>
+              <button class="spd-btn" data-speed="8">8×</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Design Tweaks -->
+        <section class="panel-section">
+          <div class="section-header">
+            <h2>2. Design Tweaks</h2>
+            <span class="hint-tag">Modifies Lot</span>
+          </div>
+
+          <div class="control-group">
+            <label for="selGates">Exit Gate Configuration</label>
+            <select id="selGates">
+              <option value="2">Standard (2 Exits: W. Front &amp; W. 2nd)</option>
+              <option value="3" selected>Enhanced (3 Exits: + Seaport/Reaney)</option>
+              <option value="4">Game-Day Contraflow (4 Exit Lanes)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="selPhase">Construction Phase</label>
+            <select id="selPhase">
+              <option value="complete" selected>Completed Full Redevelopment</option>
+              <option value="phase1">Phase 1 — Lot G Paving (South Closed)</option>
+              <option value="phase2">Phase 2 — Lot E Site Work (North Closed)</option>
+              <option value="phase3">Phase 3 — Building Construction (Lot E Footprint)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label for="rngBioswale">Perimeter Bioswale Width</label>
+              <span id="valBioswale" class="val-badge">12 ft</span>
+            </div>
+            <input type="range" id="rngBioswale" min="0" max="24" step="4" value="12" />
+            <div class="range-caption">Trades perimeter parking stalls for green stormwater storage</div>
+          </div>
+
+          <div class="toggle-grid">
+            <label class="toggle-item">
+              <input type="checkbox" id="chkSpeedHumps" checked />
+              <span>Speed Humps &amp; Raised Crosswalks</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="chkTCO" checked />
+              <span>Traffic Control Officers (TCOs)</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="chkLeased" />
+              <span>Show PennDOT Leased Parcels (~2 ac)</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="chkHeatmap" checked />
+              <span>Show Pedestrian–Vehicle Conflict Markers</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Game-Day Scenario -->
+        <section class="panel-section">
+          <div class="section-header">
+            <h2>3. Game-Day Conditions</h2>
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label for="rngOccupancy">Target Lot Occupancy</label>
+              <span id="valOccupancy" class="val-badge">90%</span>
+            </div>
+            <input type="range" id="rngOccupancy" min="40" max="100" step="5" value="90" />
+          </div>
+
+          <div class="control-group">
+            <div class="label-row">
+              <label for="rngYardsSplit">Fans Lingering at The Yards</label>
+              <span id="valYardsSplit" class="val-badge">25%</span>
+            </div>
+            <input type="range" id="rngYardsSplit" min="0" max="50" step="5" value="25" />
+            <div class="range-caption">Staggers post-match exit demand &amp; reduces peak surge</div>
+          </div>
+
+          <div class="control-group">
+            <label for="selWeather">Weather &amp; Lighting</label>
+            <select id="selWeather">
+              <option value="clear" selected>Clear Day / High Visibility</option>
+              <option value="night">Night Match (1.0 fc IES LED Lighting)</option>
+              <option value="rain">Rain + Poor Visibility (Wet Pavement)</option>
+            </select>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Center Canvas Viewport -->
+      <section class="canvas-stage">
+        <div class="stage-toolbar">
+          <div id="layoutTitleBar" class="layout-info">
+            <strong id="lblLayoutName">Layout A — 90° Perpendicular Grid (Two-Way)</strong>
+            <span id="lblLayoutDesc">9'×18' stalls · 24' two-way aisles · perimeter sidewalks &amp; crosswalks</span>
+          </div>
+          <div class="legend-strip">
+            <span class="leg"><i class="dot dot-car"></i>Vehicle</span>
+            <span class="leg"><i class="dot dot-ped"></i>Pedestrian</span>
+            <span class="leg"><i class="dot dot-ada"></i>ADA Stall</span>
+            <span class="leg"><i class="dot dot-walk"></i>Walkway</span>
+            <span class="leg"><i class="dot dot-green"></i>Bioswale</span>
+            <span class="leg"><i class="dot dot-conflict"></i>Conflict</span>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="simCanvas" width="960" height="720"></canvas>
+          <div id="phaseBanner" class="phase-banner hidden"></div>
+        </div>
+
+        <div class="stage-status-bar">
+          <div class="progress-wrap">
+            <span id="lblProgress">Lot Clearance Progress</span>
+            <div class="progress-track">
+              <div id="progressBar" class="progress-fill" style="width: 0%"></div>
+            </div>
+            <span id="valProgress" class="mono">0%</span>
+          </div>
+          <div class="live-counts mono">
+            <span>Vehicles in Lot: <strong id="cntCarsInLot">0</strong></span>
+            <span>Exited / Parked: <strong id="cntCarsDone">0</strong></span>
+            <span>Active Fans: <strong id="cntPeds">0</strong></span>
+            <span>Queue Spillback: <strong id="cntQueue">0</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Live Telemetry & Evaluation Panel -->
+      <aside class="telemetry">
+        <section class="panel-section">
+          <div class="section-header">
+            <h2>Live Evaluation Criteria</h2>
+            <span id="overallGrade" class="grade-pill">Score: --</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Usable Capacity</div>
+              <div class="kpi-value" id="kpiCapacity">--</div>
+              <div class="kpi-sub" id="kpiAda">ADA: --</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label">Safety Index</div>
+              <div class="kpi-value" id="kpiSafety">--</div>
+              <div class="kpi-sub" id="kpiConflicts">Conflicts: 0</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label" id="kpiTimeLabel">Time to Exit (90%)</div>
+              <div class="kpi-value" id="kpiTime">--</div>
+              <div class="kpi-sub" id="kpiTimeSub">Est. 100%: --</div>
+            </div>
+
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Walk to Stadium</div>
+              <div class="kpi-value" id="kpiWalk">--</div>
+              <div class="kpi-sub" id="kpiCrossings">Aisle Crossings: --</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Detailed Engineering Metrics</h2>
+          <dl class="metric-list">
+            <div class="metric-row">
+              <dt>Fire / Emergency Access (20' Clear)</dt>
+              <dd id="mFire" class="badge-pass">PASS</dd>
+            </div>
+            <div class="metric-row">
+              <dt>2010 ADA Compliance (≥2% Stalls)</dt>
+              <dd id="mAdaPass" class="badge-pass">PASS</dd>
+            </div>
+            <div class="metric-row">
+              <dt>Internal Speed (Pedestrian Zones)</dt>
+              <dd id="mSpeed">-- mph</dd>
+            </div>
+            <div class="metric-row">
+              <dt>Peak Entry / Exit Queue Spillback</dt>
+              <dd id="mSpillback">0 veh</dd>
+            </div>
+            <div class="metric-row">
+              <dt>Green / Stormwater BMP Area</dt>
+              <dd id="mGreen">-- sq ft</dd>
+            </div>
+            <div class="metric-row">
+              <dt>Impervious Pavement Ratio</dt>
+              <dd id="mImperv">--%</dd>
+            </div>
+            <div class="metric-row">
+              <dt>Est. Paving, ADA &amp; Safety Cost</dt>
+              <dd id="mCost">$--M</dd>
+            </div>
+            <div class="metric-row">
+              <dt>Min. Capacity Across Phases 1–3</dt>
+              <dd id="mPhaseMin">-- stalls</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section class="panel-section">
+          <h2>Stakeholder Priority Weights</h2>
+          <p class="small-note">Adjust how heavily each criterion counts in the Overall Score &amp; Comparison Matrix.</p>
+          <div class="weight-row">
+            <label for="wSafety">Safety</label>
+            <input type="range" id="wSafety" min="0" max="10" value="8" />
+            <span id="vwSafety" class="mono">8</span>
+          </div>
+          <div class="weight-row">
+            <label for="wCapacity">Capacity</label>
+            <input type="range" id="wCapacity" min="0" max="10" value="6" />
+            <span id="vwCapacity" class="mono">6</span>
+          </div>
+          <div class="weight-row">
+            <label for="wFlow">Fill / Exit Speed</label>
+            <input type="range" id="wFlow" min="0" max="10" value="7" />
+            <span id="vwFlow" class="mono">7</span>
+          </div>
+          <div class="weight-row">
+            <label for="wGreen">Green &amp; Cost</label>
+            <input type="range" id="wGreen" min="0" max="10" value="5" />
+            <span id="vwGreen" class="mono">5</span>
+          </div>
+        </section>
+
+        <section class="panel-section callout-box">
+          <h3>Student Exploration Prompt</h3>
+          <p id="studentPrompt">
+            Compare <strong>Layout A</strong> and <strong>Layout B</strong> under Post-Match Exit at 90% occupancy. Then raise <em>Fans Lingering at The Yards</em> from 0% to 35% to see how the entertainment venue itself relieves exit congestion.
+          </p>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Tier 1 Compact Site-Wide Attribution Footer -->
+    <footer class="site-footer">
+      <span>
+        Concept &amp; Faculty Direction: <strong>Drexel University SD CAEE-5 (Faculty Consultant)</strong>
+        · Simulation Modeling, UI &amp; Code: Google Antigravity (Gemini 4 Neon)
+        · License: MIT License (GitHub repo pending)
+        · <a href="methodology.html">Methodology, Validation &amp; Extensions</a>
+        · <a href="credits.html">Credits &amp; Provenance</a>
+      </span>
+    </footer>
+  </div>
+
+  <!-- Side-by-Side Comparison Modal -->
+  <div id="compareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="compareTitle">All-Layout Benchmark Comparison Matrix</h2>
+          <p id="compareSubtitle" class="modal-sub">Deterministic fast-forward simulation (both Pre-Match Fill &amp; Post-Match Exit) under your current design tweaks &amp; game-day settings.</p>
+        </div>
+        <div class="modal-actions">
+          <button id="btnExportCsv" class="btn btn-secondary">Export CSV</button>
+          <button id="btnCloseCompare" class="btn btn-primary">Close</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="table-scroll">
+          <table class="compare-table" id="compareTable">
+            <thead>
+              <tr>
+                <th>Evaluation Criterion</th>
+                <th>Layout A<br /><small>90° Grid (2-Way)</small></th>
+                <th>Layout B<br /><small>60° One-Way + Spine</small></th>
+                <th>Layout C<br /><small>Stadium-Aligned + Green</small></th>
+                <th>Baseline<br /><small>Existing Gravel</small></th>
+              </tr>
+            </thead>
+            <tbody id="compareTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="compare-notes" id="compareSummary"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="sim.js"></script>
+</body>
+</html>
