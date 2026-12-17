@@ -3,356 +3,435 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Yards at Subaru Park — Parking, Safety &amp; Phasing Simulator</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Welcome — The Yards at Subaru Park Student Design Simulator (CAEE-5)</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0284c7;
+      --accent-dark: #0369a1;
+      --navy: #07294d;
+      --gold: #ffc600;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-text: #78350f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      font-size: 15px;
+    }
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid var(--gold);
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      background: rgba(255, 198, 0, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(255, 198, 0, 0.5);
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 0.05em;
+      padding: 5px 9px;
+      border-radius: 6px;
+    }
+    header h1 { font-size: 18px; font-weight: 700; }
+    header p { font-size: 12.5px; color: #cbd5e1; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    nav a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    nav a:hover { background: rgba(255,255,255,0.12); color: #ffffff; }
+    nav a.active { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 36px 24px 32px;
+    }
+    .hero-inner {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .hero h2 {
+      font-size: 30px;
+      line-height: 1.22;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+    .hero-lead {
+      font-size: 16.5px;
+      color: #334155;
+      max-width: 800px;
+      margin-bottom: 20px;
+    }
+
+    /* Prominent Student Project / Not Reality Notice */
+    .not-reality-banner {
+      background: var(--warn-bg);
+      border: 1px solid #fcd34d;
+      border-left: 5px solid var(--warn-border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-bottom: 24px;
+      color: var(--warn-text);
+    }
+    .not-reality-banner strong {
+      display: block;
+      font-size: 14px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #92400e;
+      margin-bottom: 4px;
+    }
+    .not-reality-banner p {
+      margin: 0;
+      font-size: 14.5px;
+      color: #78350f;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-launch {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 22px;
+      border-radius: 8px;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.28);
+      transition: background 0.15s ease;
+    }
+    .btn-launch:hover { background: var(--accent-dark); }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-outline:hover { background: var(--surface); border-color: var(--navy); }
+
+    /* Main Content Sections */
+    main {
+      max-width: 940px;
+      margin: 0 auto;
+      padding: 32px 24px 52px;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 20px 22px;
+    }
+    .info-card.navy { border-top-color: var(--navy); }
+    .info-card.amber { border-top-color: var(--warn-border); }
+    .card-num {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .info-card.amber .card-num { color: #b45309; }
+    .info-card h3 {
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .info-card p {
+      font-size: 14.5px;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+    .info-card p:last-child { margin-bottom: 0; }
+    .info-card ul {
+      margin: 6px 0 0 20px;
+      font-size: 14px;
+      color: #1e293b;
+    }
+    .info-card li { margin-bottom: 5px; }
+
+    .full-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+    .full-card h3 {
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .full-card p {
+      font-size: 14.5px;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+    .full-card p:last-child { margin-bottom: 0; }
+    .full-card a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .full-card a:hover { text-decoration: underline; }
+
+    .bottom-cta {
+      text-align: center;
+      padding: 24px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+    }
+    .bottom-cta h3 {
+      font-size: 18px;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .bottom-cta p {
+      font-size: 14px;
+      color: #334155;
+      margin-bottom: 16px;
+    }
+    .bottom-cta .cta-row {
+      justify-content: center;
+    }
+
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .card-grid { grid-template-columns: 1fr; }
+      .hero h2 { font-size: 24px; }
+    }
+  </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Top Header Bar -->
-    <header class="top-bar">
-      <div class="brand">
-        <div class="brand-badge">CAEE-5</div>
-        <div>
-          <h1>The Yards at Subaru Park — Parking &amp; Pedestrian Safety Simulator</h1>
-          <p class="subtitle">Lots E &amp; G Redevelopment · Chester, PA · Interactive Layout &amp; Phasing Trade-Off Lab</p>
-        </div>
-      </div>
-
-      <div class="header-actions">
-        <div class="layout-tabs" role="tablist" aria-label="Parking Lot Layouts">
-          <button class="tab-btn active" data-layout="A" role="tab" aria-selected="true">
-            <span class="tab-tag">A</span> 90° Grid (Baseline)
-          </button>
-          <button class="tab-btn" data-layout="B" role="tab" aria-selected="false">
-            <span class="tab-tag">B</span> 60° One-Way + Spine
-          </button>
-          <button class="tab-btn" data-layout="C" role="tab" aria-selected="false">
-            <span class="tab-tag">C</span> Stadium-Aligned + Green
-          </button>
-          <button class="tab-btn tab-gravel" data-layout="BASE" role="tab" aria-selected="false">
-            <span class="tab-tag">0</span> Existing Gravel
-          </button>
-        </div>
-
-        <nav class="top-links">
-          <button id="btnOpenCompare" class="btn btn-accent" title="Run deterministic fill & exit benchmark across all 4 layouts">
-            Compare All Layouts
-          </button>
-          <a href="methodology.html" class="btn btn-ghost">Methodology &amp; Validation</a>
-          <a href="credits.html" class="btn btn-ghost">Credits</a>
-        </nav>
-      </div>
-    </header>
-
-    <!-- Main Workspace Grid -->
-    <main class="workspace">
-      <!-- Left Control Panel -->
-      <aside class="sidebar">
-        <!-- Playback & Mode -->
-        <section class="panel-section">
-          <div class="section-header">
-            <h2>1. Simulation Mode</h2>
-            <span id="simClock" class="clock-pill">00:00</span>
-          </div>
-
-          <div class="segmented" id="modeSwitch">
-            <button class="seg-btn active" data-mode="exit">Post-Match Exit</button>
-            <button class="seg-btn" data-mode="fill">Pre-Match Fill</button>
-          </div>
-
-          <div class="playback-row">
-            <button id="btnPlayPause" class="btn btn-primary">Pause</button>
-            <button id="btnReset" class="btn btn-secondary">Reset</button>
-            <div class="speed-group" id="speedGroup">
-              <button class="spd-btn" data-speed="1">1×</button>
-              <button class="spd-btn active" data-speed="3">3×</button>
-              <button class="spd-btn" data-speed="8">8×</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- Design Tweaks -->
-        <section class="panel-section">
-          <div class="section-header">
-            <h2>2. Design Tweaks</h2>
-            <span class="hint-tag">Modifies Lot</span>
-          </div>
-
-          <div class="control-group">
-            <label for="selGates">Exit Gate Configuration</label>
-            <select id="selGates">
-              <option value="2">Standard (2 Exits: W. Front &amp; W. 2nd)</option>
-              <option value="3" selected>Enhanced (3 Exits: + Seaport/Reaney)</option>
-              <option value="4">Game-Day Contraflow (4 Exit Lanes)</option>
-            </select>
-          </div>
-
-          <div class="control-group">
-            <label for="selPhase">Construction Phase</label>
-            <select id="selPhase">
-              <option value="complete" selected>Completed Full Redevelopment</option>
-              <option value="phase1">Phase 1 — Lot G Paving (South Closed)</option>
-              <option value="phase2">Phase 2 — Lot E Site Work (North Closed)</option>
-              <option value="phase3">Phase 3 — Building Construction (Lot E Footprint)</option>
-            </select>
-          </div>
-
-          <div class="control-group">
-            <div class="label-row">
-              <label for="rngBioswale">Perimeter Bioswale Width</label>
-              <span id="valBioswale" class="val-badge">12 ft</span>
-            </div>
-            <input type="range" id="rngBioswale" min="0" max="24" step="4" value="12" />
-            <div class="range-caption">Trades perimeter parking stalls for green stormwater storage</div>
-          </div>
-
-          <div class="toggle-grid">
-            <label class="toggle-item">
-              <input type="checkbox" id="chkSpeedHumps" checked />
-              <span>Speed Humps &amp; Raised Crosswalks</span>
-            </label>
-            <label class="toggle-item">
-              <input type="checkbox" id="chkTCO" checked />
-              <span>Traffic Control Officers (TCOs)</span>
-            </label>
-            <label class="toggle-item">
-              <input type="checkbox" id="chkLeased" />
-              <span>Show PennDOT Leased Parcels (~2 ac)</span>
-            </label>
-            <label class="toggle-item">
-              <input type="checkbox" id="chkHeatmap" checked />
-              <span>Show Pedestrian–Vehicle Conflict Markers</span>
-            </label>
-          </div>
-        </section>
-
-        <!-- Game-Day Scenario -->
-        <section class="panel-section">
-          <div class="section-header">
-            <h2>3. Game-Day Conditions</h2>
-          </div>
-
-          <div class="control-group">
-            <div class="label-row">
-              <label for="rngOccupancy">Target Lot Occupancy</label>
-              <span id="valOccupancy" class="val-badge">90%</span>
-            </div>
-            <input type="range" id="rngOccupancy" min="40" max="100" step="5" value="90" />
-          </div>
-
-          <div class="control-group">
-            <div class="label-row">
-              <label for="rngYardsSplit">Fans Lingering at The Yards</label>
-              <span id="valYardsSplit" class="val-badge">25%</span>
-            </div>
-            <input type="range" id="rngYardsSplit" min="0" max="50" step="5" value="25" />
-            <div class="range-caption">Staggers post-match exit demand &amp; reduces peak surge</div>
-          </div>
-
-          <div class="control-group">
-            <label for="selWeather">Weather &amp; Lighting</label>
-            <select id="selWeather">
-              <option value="clear" selected>Clear Day / High Visibility</option>
-              <option value="night">Night Match (1.0 fc IES LED Lighting)</option>
-              <option value="rain">Rain + Poor Visibility (Wet Pavement)</option>
-            </select>
-          </div>
-        </section>
-      </aside>
-
-      <!-- Center Canvas Viewport -->
-      <section class="canvas-stage">
-        <div class="stage-toolbar">
-          <div id="layoutTitleBar" class="layout-info">
-            <strong id="lblLayoutName">Layout A — 90° Perpendicular Grid (Two-Way)</strong>
-            <span id="lblLayoutDesc">9'×18' stalls · 24' two-way aisles · perimeter sidewalks &amp; crosswalks</span>
-          </div>
-          <div class="legend-strip">
-            <span class="leg"><i class="dot dot-car"></i>Vehicle</span>
-            <span class="leg"><i class="dot dot-ped"></i>Pedestrian</span>
-            <span class="leg"><i class="dot dot-ada"></i>ADA Stall</span>
-            <span class="leg"><i class="dot dot-walk"></i>Walkway</span>
-            <span class="leg"><i class="dot dot-green"></i>Bioswale</span>
-            <span class="leg"><i class="dot dot-conflict"></i>Conflict</span>
-          </div>
-        </div>
-
-        <div class="canvas-wrap">
-          <canvas id="simCanvas" width="960" height="720"></canvas>
-          <div id="phaseBanner" class="phase-banner hidden"></div>
-        </div>
-
-        <div class="stage-status-bar">
-          <div class="progress-wrap">
-            <span id="lblProgress">Lot Clearance Progress</span>
-            <div class="progress-track">
-              <div id="progressBar" class="progress-fill" style="width: 0%"></div>
-            </div>
-            <span id="valProgress" class="mono">0%</span>
-          </div>
-          <div class="live-counts mono">
-            <span>Vehicles in Lot: <strong id="cntCarsInLot">0</strong></span>
-            <span>Exited / Parked: <strong id="cntCarsDone">0</strong></span>
-            <span>Active Fans: <strong id="cntPeds">0</strong></span>
-            <span>Queue Spillback: <strong id="cntQueue">0</strong></span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Right Live Telemetry & Evaluation Panel -->
-      <aside class="telemetry">
-        <section class="panel-section">
-          <div class="section-header">
-            <h2>Live Evaluation Criteria</h2>
-            <span id="overallGrade" class="grade-pill">Score: --</span>
-          </div>
-
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <div class="kpi-label">Usable Capacity</div>
-              <div class="kpi-value" id="kpiCapacity">--</div>
-              <div class="kpi-sub" id="kpiAda">ADA: --</div>
-            </div>
-
-            <div class="kpi-card">
-              <div class="kpi-label">Safety Index</div>
-              <div class="kpi-value" id="kpiSafety">--</div>
-              <div class="kpi-sub" id="kpiConflicts">Conflicts: 0</div>
-            </div>
-
-            <div class="kpi-card">
-              <div class="kpi-label" id="kpiTimeLabel">Time to Exit (90%)</div>
-              <div class="kpi-value" id="kpiTime">--</div>
-              <div class="kpi-sub" id="kpiTimeSub">Est. 100%: --</div>
-            </div>
-
-            <div class="kpi-card">
-              <div class="kpi-label">Avg Walk to Stadium</div>
-              <div class="kpi-value" id="kpiWalk">--</div>
-              <div class="kpi-sub" id="kpiCrossings">Aisle Crossings: --</div>
-            </div>
-          </div>
-        </section>
-
-        <section class="panel-section">
-          <h2>Detailed Engineering Metrics</h2>
-          <dl class="metric-list">
-            <div class="metric-row">
-              <dt>Fire / Emergency Access (20' Clear)</dt>
-              <dd id="mFire" class="badge-pass">PASS</dd>
-            </div>
-            <div class="metric-row">
-              <dt>2010 ADA Compliance (≥2% Stalls)</dt>
-              <dd id="mAdaPass" class="badge-pass">PASS</dd>
-            </div>
-            <div class="metric-row">
-              <dt>Internal Speed (Pedestrian Zones)</dt>
-              <dd id="mSpeed">-- mph</dd>
-            </div>
-            <div class="metric-row">
-              <dt>Peak Entry / Exit Queue Spillback</dt>
-              <dd id="mSpillback">0 veh</dd>
-            </div>
-            <div class="metric-row">
-              <dt>Green / Stormwater BMP Area</dt>
-              <dd id="mGreen">-- sq ft</dd>
-            </div>
-            <div class="metric-row">
-              <dt>Impervious Pavement Ratio</dt>
-              <dd id="mImperv">--%</dd>
-            </div>
-            <div class="metric-row">
-              <dt>Est. Paving, ADA &amp; Safety Cost</dt>
-              <dd id="mCost">$--M</dd>
-            </div>
-            <div class="metric-row">
-              <dt>Min. Capacity Across Phases 1–3</dt>
-              <dd id="mPhaseMin">-- stalls</dd>
-            </div>
-          </dl>
-        </section>
-
-        <section class="panel-section">
-          <h2>Stakeholder Priority Weights</h2>
-          <p class="small-note">Adjust how heavily each criterion counts in the Overall Score &amp; Comparison Matrix.</p>
-          <div class="weight-row">
-            <label for="wSafety">Safety</label>
-            <input type="range" id="wSafety" min="0" max="10" value="8" />
-            <span id="vwSafety" class="mono">8</span>
-          </div>
-          <div class="weight-row">
-            <label for="wCapacity">Capacity</label>
-            <input type="range" id="wCapacity" min="0" max="10" value="6" />
-            <span id="vwCapacity" class="mono">6</span>
-          </div>
-          <div class="weight-row">
-            <label for="wFlow">Fill / Exit Speed</label>
-            <input type="range" id="wFlow" min="0" max="10" value="7" />
-            <span id="vwFlow" class="mono">7</span>
-          </div>
-          <div class="weight-row">
-            <label for="wGreen">Green &amp; Cost</label>
-            <input type="range" id="wGreen" min="0" max="10" value="5" />
-            <span id="vwGreen" class="mono">5</span>
-          </div>
-        </section>
-
-        <section class="panel-section callout-box">
-          <h3>Student Exploration Prompt</h3>
-          <p id="studentPrompt">
-            Compare <strong>Layout A</strong> and <strong>Layout B</strong> under Post-Match Exit at 90% occupancy. Then raise <em>Fans Lingering at The Yards</em> from 0% to 35% to see how the entertainment venue itself relieves exit congestion.
-          </p>
-        </section>
-      </aside>
-    </main>
-
-    <!-- Tier 1 Compact Site-Wide Attribution Footer -->
-    <footer class="site-footer">
-      <span>
-        Concept &amp; Faculty Direction: <strong>Drexel University SD CAEE-5 (Faculty Consultant)</strong>
-        · Simulation Modeling, UI &amp; Code: Google Antigravity (Gemini 4 Neon)
-        · Code: <a href="https://github.com/aengineerdu/2026-12-SD-Group-5" target="_blank" rel="noopener">MIT License on GitHub</a>
-        · <a href="methodology.html">Methodology, Validation &amp; Extensions</a>
-        · <a href="credits.html">Credits &amp; Provenance</a>
-      </span>
-    </footer>
-  </div>
-
-  <!-- Side-by-Side Comparison Modal -->
-  <div id="compareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <h2 id="compareTitle">All-Layout Benchmark Comparison Matrix</h2>
-          <p id="compareSubtitle" class="modal-sub">Deterministic fast-forward simulation (both Pre-Match Fill &amp; Post-Match Exit) under your current design tweaks &amp; game-day settings.</p>
-        </div>
-        <div class="modal-actions">
-          <button id="btnExportCsv" class="btn btn-secondary">Export CSV</button>
-          <button id="btnCloseCompare" class="btn btn-primary">Close</button>
-        </div>
-      </div>
-
-      <div class="modal-body">
-        <div class="table-scroll">
-          <table class="compare-table" id="compareTable">
-            <thead>
-              <tr>
-                <th>Evaluation Criterion</th>
-                <th>Layout A<br /><small>90° Grid (2-Way)</small></th>
-                <th>Layout B<br /><small>60° One-Way + Spine</small></th>
-                <th>Layout C<br /><small>Stadium-Aligned + Green</small></th>
-                <th>Baseline<br /><small>Existing Gravel</small></th>
-              </tr>
-            </thead>
-            <tbody id="compareTbody"></tbody>
-          </table>
-        </div>
-
-        <div class="compare-notes" id="compareSummary"></div>
+  <header>
+    <div class="brand-row">
+      <div class="brand-badge">CAEE-5</div>
+      <div>
+        <h1>The Yards at Subaru Park — Student Design Trade-Off Lab</h1>
+        <p>Drexel University Civil, Architectural &amp; Environmental Engineering · Senior Design Educational Prototype</p>
       </div>
     </div>
-  </div>
+    <nav>
+      <a href="index.html" class="active">Welcome</a>
+      <a href="simulator.html">Launch Simulator</a>
+      <a href="methodology.html">Methodology &amp; Validation</a>
+      <a href="credits.html">Credits &amp; Provenance</a>
+    </nav>
+  </header>
 
-  <script src="sim.js"></script>
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="kicker">Welcome · Educational Engineering Simulation</span>
+      <h2>Exploring Parking, Pedestrian Safety &amp; Phasing Trade-Offs for Lots E &amp; G</h2>
+      <p class="hero-lead">
+        This interactive web application was built to help Senior Design students quantitatively compare alternative
+        civil and architectural site layouts for a proposed stadium-adjacent entertainment and parking redevelopment
+        in Chester, Pennsylvania.
+      </p>
+
+      <div class="not-reality-banner" role="note">
+        <strong>Notice: Undergraduate Student Project — NOT Reality</strong>
+        <p>
+          This site represents a <strong>hypothetical undergraduate Senior Design student project</strong> for academic
+          instruction only. It is <strong>not</strong> an actual construction announcement, official development plan, or
+          affiliated proposal of Keystone Sports &amp; Entertainment LLC, the Philadelphia Union, Subaru Park, PennDOT,
+          or the City of Chester. No Personally Identifiable Information (PII) was supplied to or used in creating this site.
+        </p>
+      </div>
+
+      <div class="cta-row">
+        <a href="simulator.html" class="btn-launch">Launch Interactive Simulator →</a>
+        <a href="methodology.html" class="btn-outline">Calculations &amp; Validation</a>
+        <a href="credits.html" class="btn-outline">Credits &amp; AI Provenance</a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="card-grid">
+      <!-- 1. What This Simulation Is -->
+      <article class="info-card">
+        <span class="card-num">01 · Purpose</span>
+        <h3>What This Simulation Is</h3>
+        <p>
+          An interactive, browser-based micro-simulation and decision-support lab that lets students test
+          <strong>three proposed parking lot designs</strong> against the <strong>existing unstructured gravel lot</strong>
+          under realistic game-day conditions:
+        </p>
+        <ul>
+          <li><strong>Layout A:</strong> 90° Perpendicular Grid (two-way aisles, maximum raw stalls).</li>
+          <li><strong>Layout B:</strong> 60° One-Way Angled + 14' curbed central pedestrian promenade.</li>
+          <li><strong>Layout C:</strong> Stadium-aligned bays, 20' dedicated fire lane, rideshare loop &amp; wide bioswales.</li>
+          <li><strong>Existing Baseline:</strong> Current unpaved gravel lot conditions for before/after comparison.</li>
+        </ul>
+        <p style="margin-top:10px;">
+          Students can tweak exit gates, construction phases (1–3), bioswale width, speed humps, Traffic Control Officers,
+          weather, and the share of fans lingering at <em>The Yards</em>, then run a side-by-side benchmark and export CSV data.
+        </p>
+      </article>
+
+      <!-- 2. Its Source -->
+      <article class="info-card navy">
+        <span class="card-num">02 · Source Material</span>
+        <h3>Where the Design Parameters Come From</h3>
+        <p>
+          The site dimensions, program, constraints, and cost ranges are drawn from a <strong>Fall Term undergraduate
+          Senior Design report</strong> prepared by <strong>BEMO Engineering, LLC</strong> (Drexel University CAEE Senior
+          Design Group 5) proposing <em>The Yards Entertainment Facility</em> — a 46,000 sq ft dining/entertainment venue,
+          20,000 sq ft outdoor seating plaza, and ~270,000 sq ft of structured parking on Lots E &amp; G (~7.7 acres,
+          including ~2 acres of leased PennDOT parcels).
+        </p>
+        <p>
+          Engineering performance heuristics supplement the report using published standards: TRB <em>Highway Capacity
+          Manual</em>, ITE <em>Parking Generation Manual</em>, 2010 ADA Standards (§208.2), International Fire Code (§503),
+          IES RP-20 lighting targets, FHWA surrogate safety concepts, and City of Chester Code Chapters 477, 490, and 550.
+        </p>
+      </article>
+
+      <!-- 3. Student Project — Not Reality -->
+      <article class="info-card amber">
+        <span class="card-num">03 · Academic Disclaimer</span>
+        <h3>A Student Project — Not Reality</h3>
+        <p>
+          Everything modeled here is an <strong>educational proof-of-concept</strong> built to teach engineering trade-off
+          analysis and model validation. Specifically:
+        </p>
+        <ul>
+          <li>It does <strong>not</strong> represent an approved or funded real-world project at Subaru Park.</li>
+          <li>Its outputs are planning-level hypotheses — <strong>not</strong> a substitute for a formal Traffic Impact
+              Study (TIS), PTV VISSIM/Synchro model, AutoCAD Civil 3D site plan, or municipal permit submittal.</li>
+          <li><strong>Zero PII:</strong> No student names, emails, IDs, grades, or private records were provided to or
+              used by the AI tools that built this site.</li>
+        </ul>
+      </article>
+
+      <!-- 4. How It Was Created -->
+      <article class="info-card">
+        <span class="card-num">04 · Creation Process</span>
+        <h3>How This Site Was Created</h3>
+        <p>
+          This application was produced through an iterative, faculty-directed engineering session using
+          <strong>Google Antigravity</strong> running <strong>Gemini 4 Neon</strong>:
+        </p>
+        <ul>
+          <li><strong>Step 1 — Problem Extraction:</strong> The Fall Term PDF report was analyzed to identify the core
+              engineering problem, site constraints, and five candidate simulations across civil and architectural disciplines.</li>
+          <li><strong>Step 2 — Specification &amp; Build:</strong> A Drexel CAEE Faculty Consultant defined the required
+              layouts, evaluation criteria (capacity, safety, fill time, exit time, phasing), and tweakable parameters;
+              Antigravity generated the HTML5 Canvas micro-simulator and benchmark engine.</li>
+          <li><strong>Step 3 — Transparency &amp; Validation:</strong> Dedicated companion pages were added to document
+              every formula, cite source publications, and outline how students should validate the model in Winter/Spring term.</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- 5. How It Was Published -->
+    <article class="full-card">
+      <span class="card-num">05 · Hosting &amp; Open Source</span>
+      <h3>How It Was Published</h3>
+      <p>
+        The entire site is built as <strong>self-contained static web files</strong> (<code>index.html</code>,
+        <code>simulator.html</code>, <code>styles.css</code>, <code>sim.js</code>, <code>methodology.html</code>,
+        <code>credits.html</code>) using pure HTML5 Canvas, CSS3, and vanilla ES6 JavaScript — with
+        <strong>zero external libraries, frameworks, or backend servers</strong>.
+      </p>
+      <p>
+        Because it requires no build step, the project folder was pushed directly to GitHub and published automatically
+        via <strong>GitHub Pages</strong> under the open-source <strong>MIT License</strong>
+        (<code>© 2026 Drexel University SD CAEE-5</code>). Anyone can inspect, fork, or adapt the source code at
+        <a href="https://github.com/aengineerdu/2026-12-SD-Group-5" target="_blank" rel="noopener">github.com/aengineerdu/2026-12-SD-Group-5</a>,
+        or download the files to run completely offline in any modern web browser.
+      </p>
+    </article>
+
+    <div class="bottom-cta">
+      <h3>Ready to Explore the Trade-Offs?</h3>
+      <p>
+        Launch the interactive simulator to test all four layouts, or review the equations and validation checklist first.
+      </p>
+      <div class="cta-row">
+        <a href="simulator.html" class="btn-launch">Launch Interactive Simulator →</a>
+        <a href="methodology.html" class="btn-outline">Methodology &amp; Validation</a>
+        <a href="credits.html" class="btn-outline">Credits &amp; Provenance</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Concept &amp; Faculty Direction: <strong>Drexel University SD CAEE-5 (Faculty Consultant)</strong>
+    · Simulation Modeling, UI &amp; Code: Google Antigravity (Gemini 4 Neon)
+    · Code: <a href="https://github.com/aengineerdu/2026-12-SD-Group-5" target="_blank" rel="noopener">MIT License on GitHub</a>
+    · <a href="simulator.html">Simulator</a> · <a href="methodology.html">Methodology &amp; Validation</a> · <a href="credits.html">Credits &amp; Provenance</a>
+  </footer>
 </body>
 </html>

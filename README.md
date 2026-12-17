@@ -26,9 +26,9 @@ Built to support **Drexel University SD CAEE-5** students in exploring quantitat
 
 This project has **zero external dependencies** and requires no build step:
 
-1. Push the contents of this folder (`index.html`, `styles.css`, `sim.js`, `methodology.html`, `credits.html`, `README.md`, `LICENSE`) to your GitHub repository.
-2. In GitHub, open **Settings → Pages**, select the branch (e.g., `main`) and root folder (`/`), and save.
-3. Alternatively, open `index.html` directly in any modern web browser for local/offline use.
+1. Push the contents of this folder (`index.html`, `simulator.html`, `styles.css`, `sim.js`, `methodology.html`, `credits.html`, `README.md`, `LICENSE`) to your GitHub repository.
+2. In GitHub, open **Settings → Pages**, select the branch (e.g., `main`) and root folder (`/`), and save. Visitors will land on the Welcome page (`index.html`) with a direct launch button into `simulator.html`.
+3. Alternatively, open `index.html` (or `simulator.html`) directly in any modern web browser for local/offline use.
 
 ---
 
